@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IC Markets 竞品分析报告 | 2026年4月</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ede9e1;
+    --surface: #f7f4ef;
+    --surface-white: #ffffff;
+    --surface-dark: #1e2a3a;
+    --border: #ddd8cf;
+    --accent-blue: #2a4a7f;
+    --accent-orange: #d4622a;
+    --accent-green: #2a7a4a;
+    --text: #1a2030;
+    --text-muted: #4a5568;
+    --text-dim: #8a95a3;
+    --text-on-dark: #f0ece4;
+    --ic: #2a4a7f;
+    --zero: #d4622a;
+    --radius: 18px;
+    --radius-sm: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', 'Noto Sans SC', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(237,233,225,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 3rem;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 0.3rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { background: var(--surface-white); color: var(--accent-blue); }
+
+  /* ── PAGE WRAPPER ── */
+  .page { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+  /* ── SECTION HEADER ── */
+  .sec-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+  .sec-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 2rem;
+    line-height: 1.2;
+  }
+
+  /* ── HERO BANNER ── */
+  .hero-banner {
+    background: var(--surface-dark);
+    border-radius: var(--radius);
+    padding: 3.5rem 3rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(42,74,127,0.3);
+  }
+  .hero-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(212,98,42,0.2);
+  }
+  .hero-date {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(240,236,228,0.5);
+    margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    color: var(--text-on-dark);
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+    position: relative; z-index: 1;
+  }
+  .hero-title span { color: #6ea8fe; }
+  .hero-vs {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(240,236,228,0.55);
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .hero-vs em { color: #f4a46a; font-style: normal; }
+  .hero-desc {
+    font-size: 0.9rem;
+    color: rgba(240,236,228,0.7);
+    max-width: 560px;
+    line-height: 1.8;
+    position: relative; z-index: 1;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+    position: relative; z-index: 1;
+    flex-wrap: wrap;
+  }
+  .hero-stat-val {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #6ea8fe;
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(240,236,228,0.45);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-block { margin-bottom: 4rem; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface-white);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+  }
+
+  /* ── SUMMARY BOX ── */
+  .summary-box {
+    background: var(--surface-white);
+    border-radius: var(--radius);
+    padding: 2rem 2.5rem;
+    border-left: 4px solid var(--accent-blue);
+    margin-bottom: 2rem;
+  }
+  .summary-box p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+  .summary-box p + p { margin-top: 1rem; }
+
+  /* ── METRIC GRID ── */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .metric-card {
+    background: var(--surface-white);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.6rem;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s;
+  }
+  .metric-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .metric-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+  .metric-val {
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .metric-sub {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  /* ── COMPARE GRID ── */
+  .compare-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .compare-card {
+    background: var(--surface-white);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+  }
+  .compare-card-name {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid;
+  }
+  .compare-card.ic .compare-card-name { color: var(--ic); border-color: var(--ic); }
+  .compare-card.zero .compare-card-name { color: var(--zero); border-color: var(--zero); }
+  .compare-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-key {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .compare-val {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  /* ── BAR CHART ── */
+  .bar-section { margin-bottom: 2rem; }
+  .bar-group { margin-bottom: 0.6rem; }
+  .bar-group-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.7rem;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+  }
+  .bar-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    width: 30px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .bar-name.ic { color: var(--ic); }
+  .bar-name.zero { color: var(--zero); }
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .bar-fill.ic { background: var(--ic); }
+  .bar-fill.zero { background: var(--zero); }
+  .bar-val {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    width: 80px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    background: var(--surface-white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .table-wrap table { width: 100%; border-collapse: collapse; }
+  .table-wrap thead { background: var(--surface-dark); }
+  .table-wrap th {
+    padding: 1rem 1.3rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(240,236,228,0.7);
+    white-space: nowrap;
+  }
+  .table-wrap td {
+    padding: 0.9rem 1.3rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .table-wrap tr:last-child td { border-bottom: none; }
+  .table-wrap tr:hover td { background: rgba(237,233,225,0.4); }
+  .table-wrap td:first-child {
+    font-weight: 700;
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .tag-ic { color: var(--ic); font-weight: 700; }
+  .tag-zero { color: var(--zero); font-weight: 700; }
+  .tag-green { color: var(--accent-green); font-weight: 700; }
+
+  /* ── INSIGHT CARDS ── */
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .insight-card {
+    background: var(--surface-white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .insight-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .insight-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+  }
+  .insight-card.blue::before { background: var(--ic); }
+  .insight-card.orange::before { background: var(--zero); }
+  .insight-card.green::before { background: var(--accent-green); }
+  .insight-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.8rem;
+  }
+  .badge-blue { background: #dbeafe; color: var(--ic); }
+  .badge-orange { background: #fde8da; color: var(--zero); }
+  .badge-green { background: #d1fae5; color: var(--accent-green); }
+  .insight-card h4 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+  .insight-card p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    font-weight: 500;
+  }
+  .insight-meta {
+    margin-top: 0.8rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── VIDEO CARDS ── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .video-card {
+    background: var(--surface-white);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s;
+  }
+  .video-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .video-views {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--ic);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .video-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+  }
+  .video-meta {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+
+  /* ── ACTION PLAN ── */
+  .action-table {
+    background: var(--surface-white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .action-row {
+    display: grid;
+    grid-template-columns: 72px 1fr 140px 100px;
+    border-bottom: 1px solid var(--border);
+  }
+  .action-row:last-child { border-bottom: none; }
+  .action-row.header { background: var(--surface-dark); }
+  .action-cell {
+    padding: 1rem 1.2rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    line-height: 1.5;
+  }
+  .action-row.header .action-cell {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(240,236,228,0.6);
+    border-right-color: rgba(255,255,255,0.06);
+  }
+  .action-cell:last-child { border-right: none; }
+  .priority-pill {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .pill-p0 { background: #fde8da; color: var(--zero); }
+  .pill-p1 { background: #dbeafe; color: var(--ic); }
+  .time-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    background: var(--bg);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* ── CONCLUSION ── */
+  .conclusion-card {
+    background: var(--surface-dark);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    color: var(--text-on-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .conclusion-card::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(42,74,127,0.25);
+  }
+  .conclusion-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #6ea8fe;
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+  }
+  .conclusion-card p {
+    font-size: 0.9rem;
+    color: rgba(240,236,228,0.75);
+    line-height: 1.9;
+    font-weight: 500;
+    position: relative; z-index: 1;
+  }
+  .conclusion-card p + p { margin-top: 0.8rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface-dark);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #6ea8fe;
+  }
+  .footer-meta {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(240,236,228,0.4);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ── FADE IN ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── SUB HEADING ── */
+  .sub-heading {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 2rem 0 1rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+    .page { padding: 1.5rem 1rem 4rem; }
+    .compare-2col { grid-template-columns: 1fr; }
+    .hero-banner { padding: 2.5rem 1.5rem; }
+    .action-row { grid-template-columns: 60px 1fr; }
+    .action-cell:nth-child(3), .action-cell:nth-child(4) { display: none; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+    .footer-meta { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">IC Markets · 竞品分析报告</div>
+  <ul class="nav-links">
+    <li><a href="#overview">概览</a></li>
+    <li><a href="#basic">基本信息</a></li>
+    <li><a href="#social">社交媒体</a></li>
+    <li><a href="#seo">SEO / GEO</a></li>
+    <li><a href="#trend">市场趋势</a></li>
+    <li><a href="#action">行动建议</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero-banner fade-in">
+    <div class="hero-date">调研日期 · 2026年4月16日</div>
+    <div class="hero-title">IC Markets<br><span>竞品分析报告</span></div>
+    <div class="hero-vs">对比对象：<em>ZERO Markets</em></div>
+    <p class="hero-desc">深度拆解 IC Markets 与 ZERO Markets 在流量、内容、SEO/GEO 及广告投放上的全面差异，提炼可执行的策略洞察与行动建议。</p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val">338万</div>
+        <div class="hero-stat-label">IC Markets 月访问量</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">10.7万</div>
+        <div class="hero-stat-label">ZERO Markets 月访问量</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">17×</div>
+        <div class="hero-stat-label">流量差距倍数</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">+23%</div>
+        <div class="hero-stat-label">IC Markets 环比增长</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 01 -->
+  <div class="section-block fade-in" id="overview">
+    <div class="sec-label">Section 01</div>
+    <div class="sec-title">报告概览 &amp; 竞品基本信息</div>
+
+    <div class="summary-box">
+      <p>IC Markets 在官网、YouTube 和 Trustpilot 上展现出强大的多资产交易平台定位和卓越的客户服务口碑。内容策略涵盖专业市场分析、教育视频和高制作水准的访谈，尤其在<strong>自动化交易和原始点差</strong>方面具有显著优势。</p>
+      <p>在与 ZERO Markets 的对比中，IC Markets 在流量规模、品牌声量和社交媒体粉丝基数上占据绝对优势。ZERO Markets 则在特定区域（如<strong>巴西市场</strong>，占其流量 78.6%）表现强劲，并在 Trustpilot 上保持了极高的用户满意度。</p>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-label">IC Markets 月访问量</div>
+        <div class="metric-val" style="color:var(--ic)">338万</div>
+        <div class="metric-sub">+23% 环比增长</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">ZERO Markets 月访问量</div>
+        <div class="metric-val" style="color:var(--zero)">10.7万</div>
+        <div class="metric-sub">+1.58% 环比增长</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">IC Markets 全球排名</div>
+        <div class="metric-val" style="color:var(--ic)">#17,847</div>
+        <div class="metric-sub">英国排名 #3,638</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">ZERO Markets 全球排名</div>
+        <div class="metric-val" style="color:var(--zero)">#189,785</div>
+        <div class="metric-sub">巴西排名 #4,767</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">平均访问时长</div>
+        <div class="metric-val" style="color:var(--ic)">14:04</div>
+        <div class="metric-sub">IC Markets · ZERO 仅 2:13</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">每次访问页数</div>
+        <div class="metric-val" style="color:var(--ic)">6.55</div>
+        <div class="metric-sub">IC Markets · ZERO 为 3.95</div>
+      </div>
+    </div>
+
+    <div class="card bar-section">
+      <div class="bar-group-label">流量 · 社媒粉丝规模对比（2026年3月）</div>
+      <div class="bar-group">
+        <div class="bar-row">
+          <div class="bar-name ic">IC</div>
+          <div class="bar-track"><div class="bar-fill ic" style="width:100%"></div></div>
+          <div class="bar-val">月访问 338万</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name zero">ZM</div>
+          <div class="bar-track"><div class="bar-fill zero" style="width:5.7%"></div></div>
+          <div class="bar-val">月访问 10.7万</div>
+        </div>
+      </div>
+      <div class="bar-group" style="margin-top:1.2rem">
+        <div class="bar-row">
+          <div class="bar-name ic">IC</div>
+          <div class="bar-track"><div class="bar-fill ic" style="width:100%"></div></div>
+          <div class="bar-val">YouTube 23,800</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name zero">ZM</div>
+          <div class="bar-track"><div class="bar-fill zero" style="width:0.9%"></div></div>
+          <div class="bar-val">YouTube 214</div>
+        </div>
+      </div>
+      <div class="bar-group" style="margin-top:1.2rem">
+        <div class="bar-row">
+          <div class="bar-name ic">IC</div>
+          <div class="bar-track"><div class="bar-fill ic" style="width:100%"></div></div>
+          <div class="bar-val">Facebook 40.2万</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name zero">ZM</div>
+          <div class="bar-track"><div class="bar-fill zero" style="width:0.06%"></div></div>
+          <div class="bar-val">Facebook 247</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare-2col">
+      <div class="compare-card ic">
+        <div class="compare-card-name">🔵 IC Markets</div>
+        <div class="compare-row"><div class="compare-key">成立时间</div><div class="compare-val">2007年</div></div>
+        <div class="compare-row"><div class="compare-key">主要市场</div><div class="compare-val">全球 · 欧洲 / 澳洲 / 阿联酋</div></div>
+        <div class="compare-row"><div class="compare-key">牌照</div><div class="compare-val">ASIC · CySEC · FSA</div></div>
+        <div class="compare-row"><div class="compare-key">月访问量</div><div class="compare-val tag-ic">338万次</div></div>
+        <div class="compare-row"><div class="compare-key">域名权威分</div><div class="compare-val tag-ic">48</div></div>
+        <div class="compare-row"><div class="compare-key">反链数量</div><div class="compare-val">205万条 · 9,320 引荐域名</div></div>
+        <div class="compare-row"><div class="compare-key">产品线</div><div class="compare-val">Forex · Stocks · Commodities · Indices · Bonds · Crypto · Futures</div></div>
+      </div>
+      <div class="compare-card zero">
+        <div class="compare-card-name">🟠 ZERO Markets</div>
+        <div class="compare-row"><div class="compare-key">成立时间</div><div class="compare-val">2017年</div></div>
+        <div class="compare-row"><div class="compare-key">主要市场</div><div class="compare-val">巴西 (78.6%) · 尼日利亚 · 印度</div></div>
+        <div class="compare-row"><div class="compare-key">牌照</div><div class="compare-val">FMA · ASIC · FSC</div></div>
+        <div class="compare-row"><div class="compare-key">月访问量</div><div class="compare-val tag-zero">10.7万次</div></div>
+        <div class="compare-row"><div class="compare-key">全球排名</div><div class="compare-val">#189,785</div></div>
+        <div class="compare-row"><div class="compare-key">优势区域</div><div class="compare-val">巴西市场强势，排名 #4,767</div></div>
+        <div class="compare-row"><div class="compare-key">产品线</div><div class="compare-val">Forex · Shares CFDs · Indices · Metals · Crypto · ETF</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 02 -->
+  <div class="section-block fade-in" id="social">
+    <div class="sec-label">Section 02</div>
+    <div class="sec-title">内容策略与社交媒体</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>平台</th><th>IC Markets</th><th>ZERO Markets</th><th>差异与启示</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>YouTube</td>
+            <td>订阅 <span class="tag-ic">23,800</span>，视频 1,100+，最高播放 1.8M，主打「IC Your Trade」高端访谈系列</td>
+            <td>订阅 <span class="tag-zero">214</span>，视频 118，最高播放 541，以基础教程为主</td>
+            <td>IC Markets 通过宏观话题实现病毒式传播，ZERO 仍处基础建设阶段</td>
+          </tr>
+          <tr>
+            <td>Instagram</td>
+            <td>粉丝 <span class="tag-ic">45,000</span>，帖子 327，涵盖市场分析、F1合作、Reels 短视频</td>
+            <td>粉丝 <span class="tag-zero">3,100+</span>，帖子 1,391，以交易心态和基础知识为主</td>
+            <td>IC Markets 内容多元，F1合作极大提升品牌调性</td>
+          </tr>
+          <tr>
+            <td>Facebook</td>
+            <td>粉丝 <span class="tag-ic">402,441</span>，互动 21,002 人在讨论</td>
+            <td>粉丝 <span class="tag-zero">247</span>，互动仅 7 人</td>
+            <td>IC Markets 拥有庞大社群，ZERO 几乎没有 Facebook 存在感</td>
+          </tr>
+          <tr>
+            <td>X (Twitter)</td>
+            <td>活跃账号 @IC_Markets，定期发布市场资讯</td>
+            <td>存在但活跃度低</td>
+            <td>IC Markets 在多平台保持一致的品牌声音</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-heading">IC Markets YouTube 爆款视频</div>
+    <div class="video-grid">
+      <div class="video-card"><div class="video-views">1.8M</div><div class="video-title">A Racer's Take on Motorsport</div><div class="video-meta">品牌联动 · F1赛车主题 · 4个月前</div></div>
+      <div class="video-card"><div class="video-views">1.7M</div><div class="video-title">A Founder's Guide to Fintech</div><div class="video-meta">IC Your Trade 系列 · 4个月前</div></div>
+      <div class="video-card"><div class="video-views">1.5M</div><div class="video-title">AI Deep Tech</div><div class="video-meta">IC Your Trade 系列 · 1个月前</div></div>
+      <div class="video-card"><div class="video-views">1.5M</div><div class="video-title">A New CFO Playbook</div><div class="video-meta">IC Your Trade 系列 · 2个月前</div></div>
+      <div class="video-card"><div class="video-views">1.5M</div><div class="video-title">Esports: Level Up</div><div class="video-meta">跨界内容 · 触达年轻投资者 · 2个月前</div></div>
+      <div class="video-card"><div class="video-views">578K</div><div class="video-title">Beyond the Checkered Flag</div><div class="video-meta">F1 品牌联动 · 1年前</div></div>
+    </div>
+
+    <div class="sub-heading">本周内容追踪（4月13–16日）</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>内容类型</th><th>具体内容</th><th>平台</th><th>关注度</th><th>对我们的启示</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>固定博客</td>
+            <td>「The Week Ahead」每周市场前瞻，覆盖全球主要市场动态</td>
+            <td>官网博客</td>
+            <td><span class="tag-green">高</span></td>
+            <td>建立固定「每周市场前瞻」栏目，培养用户阅读习惯</td>
+          </tr>
+          <tr>
+            <td>热点话题</td>
+            <td>「Trading the Tariff Update」关税政策深度分析</td>
+            <td>官网博客</td>
+            <td><span class="tag-green">高</span></td>
+            <td>及时跟进宏观热点，发布我们视角的深度解读</td>
+          </tr>
+          <tr>
+            <td>每日分析</td>
+            <td>「General Market Analysis」每日技术分析与市场综述</td>
+            <td>官网博客</td>
+            <td>中</td>
+            <td>保持每日更新节奏，提升网站 SEO 权重</td>
+          </tr>
+          <tr>
+            <td>奖项公关</td>
+            <td>荣获 ADVFN 2026「最佳澳大利亚交易平台」</td>
+            <td>新闻稿 / 社媒</td>
+            <td><span class="tag-green">高</span></td>
+            <td>积极参与行业评选，获奖后进行多渠道传播</td>
+          </tr>
+          <tr>
+            <td>促销活动</td>
+            <td>「100% Deposit Bonus」存款奖励活动</td>
+            <td>Facebook / IG</td>
+            <td>中</td>
+            <td>设计有吸引力的入金激励活动，配合社媒推广</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 03 -->
+  <div class="section-block fade-in" id="seo">
+    <div class="sec-label">Section 03</div>
+    <div class="sec-title">SEO / GEO 与广告投放</div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-label">ChatGPT 月引流</div>
+        <div class="metric-val" style="color:var(--ic)">3,000</div>
+        <div class="metric-sub">IC Markets · AI 搜索引流</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Gemini 月引流</div>
+        <div class="metric-val" style="color:var(--ic)">1,000</div>
+        <div class="metric-sub">IC Markets · AI 搜索引流</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Perplexity 月引流</div>
+        <div class="metric-val" style="color:var(--ic)">648</div>
+        <div class="metric-sub">IC Markets · AI 搜索引流</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">ZERO AI 引流</div>
+        <div class="metric-val" style="color:var(--zero)">≈ 0</div>
+        <div class="metric-sub">所有 AI 平台均基本不可见</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">IC Markets 跳出率</div>
+        <div class="metric-val" style="color:var(--text-muted)">40.1%</div>
+        <div class="metric-sub">SEMrush 估算</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">IC Markets 付费流量</div>
+        <div class="metric-val" style="color:var(--text-muted)">0.68%</div>
+        <div class="metric-sub">主要依赖品牌与自然流量</div>
+      </div>
+    </div>
+
+    <div class="sub-heading">IC Markets 官网 SEO 结构分析</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>SEO 元素</th><th>IC Markets 现状</th><th>分析评价</th></tr></thead>
+        <tbody>
+          <tr><td>SEO Title</td><td>CFD & Forex Trading │ Stocks & CFDs on Commodities │ IC Markets Global</td><td>精准涵盖核心业务，强调「Global」属性，关键词密度高</td></tr>
+          <tr><td>Meta Description</td><td>Trade currencies, stocks, commodities, futures, bonds, and digital assets safely and securely...</td><td>详细列举资产类别，强调「安全」和「更好的交易」</td></tr>
+          <tr><td>H1 标题</td><td>"Different arenas. Same pursuit of excellence."</td><td>品牌故事性强，结合 F1 背景，关键词密度较低</td></tr>
+          <tr><td>核心 H2</td><td>The Raw Spread Advantage / Fast Order Execution / Institutional Grade Trading / Automated Trading</td><td>精准覆盖用户核心痛点（点差、速度、自动化），SEO 价值高</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-heading">GEO · AI 搜索平台表现对比</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>AI 平台</th><th>IC Markets 表现</th><th>ZERO Markets 表现</th></tr></thead>
+        <tbody>
+          <tr><td>ChatGPT</td><td>在「最佳外汇经纪商」「最适合自动化交易」等查询中被频繁推荐，月引流约 <span class="tag-ic">3,000 次</span></td><td style="color:var(--text-dim)">基本不可见</td></tr>
+          <tr><td>Perplexity</td><td>在「低点差外汇平台」查询中常被提及，月引流约 <span class="tag-ic">648 次</span></td><td style="color:var(--text-dim)">基本不可见</td></tr>
+          <tr><td>Gemini</td><td>在金融类查询中有一定曝光，月引流约 <span class="tag-ic">1,000 次</span></td><td style="color:var(--text-dim)">基本不可见</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-heading">广告投放策略对比</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>投放维度</th><th>IC Markets</th><th>ZERO Markets</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td>Google Ads</td><td>品牌词防御 + 核心业务词（「best forex broker」「cfd trading platform」）+ 竞争对手词</td><td>规模较小，主要品牌词</td><td>优先保护品牌词，布局高转化率业务词</td></tr>
+          <tr><td>展示广告</td><td>在 Investing.com、TradingView 广泛投放，强调「0.0 pips」和「Fast Execution」</td><td>投放规模有限</td><td>选择高流量金融垂直媒体，突出差异化卖点</td></tr>
+          <tr><td>第三方渠道</td><td>Taboola 内容推荐 + IB 联盟网络 + 金融评测网站合作</td><td>规模较小</td><td>建立 IB 联盟网络，在主流评测平台维护口碑</td></tr>
+          <tr><td>广告创意</td><td>「速度」「低点差」「自动化交易」+ F1 品牌故事</td><td>零点差、低佣金</td><td>差异化主题：「极速出金」「真人客服」「新手友好」</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 04 -->
+  <div class="section-block fade-in" id="trend">
+    <div class="sec-label">Section 04</div>
+    <div class="sec-title">市场趋势追踪</div>
+
+    <div class="insight-grid">
+      <div class="insight-card green">
+        <span class="insight-badge badge-green">前沿科技内容</span>
+        <h4>宏观商业视频崛起</h4>
+        <p>「AI Deep Tech」「A Founder's Guide to Fintech」等宏观视频获得百万级播放，现代交易者对影响全球经济的科技趋势兴趣浓厚。</p>
+        <div class="insight-meta">近3月：AI Deep Tech 1.5M · Fintech 1.7M · Esports 1.5M</div>
+      </div>
+      <div class="insight-card blue">
+        <span class="insight-badge badge-blue">体育营销</span>
+        <h4>F1 品牌联动持续发力</h4>
+        <p>与 TGR Haas F1 Team 官方合作，将「赛车速度」与「交易执行速度」品牌绑定，形成强大的差异化品牌形象。</p>
+        <div class="insight-meta">官网 H1、YouTube 品牌视频、社媒内容均围绕 F1 主题</div>
+      </div>
+      <div class="insight-card orange">
+        <span class="insight-badge badge-orange">热点话题</span>
+        <h4>关税贸易战引发流量机遇</h4>
+        <p>快速发布关税相关市场分析，抢占热点流量。「Trading the Tariff Update」是本周访问量最高的内容。</p>
+        <div class="insight-meta">本周博客高频更新，关税内容获最高关注</div>
+      </div>
+      <div class="insight-card green">
+        <span class="insight-badge badge-green">AI 搜索趋势</span>
+        <h4>GEO 优化重要性凸显</h4>
+        <p>IC Markets 每月从 ChatGPT 获得约 3,000 次引流。随着用户越来越多使用 AI 工具寻找经纪商推荐，GEO 优化已比传统 SEO 更紧迫。</p>
+        <div class="insight-meta">ChatGPT 3K · Gemini 1K · Perplexity 648（月引流）</div>
+      </div>
+      <div class="insight-card blue">
+        <span class="insight-badge badge-blue">行业认可</span>
+        <h4>奖项背书提升公信力</h4>
+        <p>IC Markets Australia 荣获 ADVFN 2026「最佳澳大利亚交易平台」，积极参与行业评选并多渠道传播，增强品牌公信力。</p>
+        <div class="insight-meta">2026年4月3日 PR Newswire 发布</div>
+      </div>
+      <div class="insight-card orange">
+        <span class="insight-badge badge-orange">促销活动</span>
+        <h4>存款奖励吸引新用户</h4>
+        <p>「100% Deposit Bonus」和「50% Reload Bonus」促销通过 Facebook 和 Instagram 广告推广，有效降低新用户获取成本。</p>
+        <div class="insight-meta">Facebook / Instagram 广告推广中</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 05 -->
+  <div class="section-block fade-in" id="action">
+    <div class="sec-label">Section 05</div>
+    <div class="sec-title">行动建议</div>
+
+    <div class="sub-heading">内容运营与社交媒体</div>
+    <div class="insight-grid">
+      <div class="insight-card blue">
+        <span class="insight-badge badge-blue">优先执行</span>
+        <h4>升级 YouTube 内容战略</h4>
+        <p>策划高质量「宏观经济与前沿科技」系列视频，邀请行业专家进行深度访谈，借鉴「IC Your Trade」系列经验，触达更广泛的投资者群体。</p>
+      </div>
+      <div class="insight-card green">
+        <span class="insight-badge badge-green">建议执行</span>
+        <h4>Instagram 视觉与互动优化</h4>
+        <p>增加高质量 Reels 短视频，结合市场热点制作易于分享的图文卡片，参考 IC Markets @icmarketsglobal 的内容策略提升互动率。</p>
+      </div>
+      <div class="insight-card orange">
+        <span class="insight-badge badge-orange">本周机会</span>
+        <h4>借势关税话题抢占流量</h4>
+        <p>围绕「关税/贸易战对外汇市场的影响」发布深度分析，这是当前最热门的市场话题，可快速抢占搜索流量和社媒声量。</p>
+      </div>
+    </div>
+
+    <div class="sub-heading">SEO / GEO 与网页优化</div>
+    <div class="insight-grid">
+      <div class="insight-card blue">
+        <span class="insight-badge badge-blue">高优先级</span>
+        <h4>H1/H2 标签重构</h4>
+        <p>重构官网首页及核心落地页 H1/H2 标签，建议 H1：「Trade Global Markets with Zero Compromise: Ultra-Low Spreads & Lightning Execution」，确保关键词覆盖全面。</p>
+      </div>
+      <div class="insight-card blue">
+        <span class="insight-badge badge-blue">高优先级</span>
+        <h4>GEO 内容优化</h4>
+        <p>在博客和 PR 稿件中大量使用「问答式」结构，频繁将品牌与「最佳客户服务」「零点差」「极速执行」等关键词关联，提升 AI 平台被引用概率。</p>
+      </div>
+      <div class="insight-card orange">
+        <span class="insight-badge badge-orange">高优先级</span>
+        <h4>Trustpilot 评分管理</h4>
+        <p>主动邀请满意用户在 Trustpilot 留评，及时回复负面评论，提升评分和评论数量，增强 GEO 可信度信号。</p>
+      </div>
+    </div>
+
+    <div class="sub-heading">优先级行动计划</div>
+    <div class="action-table">
+      <div class="action-row header">
+        <div class="action-cell">优先级</div>
+        <div class="action-cell">行动项</div>
+        <div class="action-cell">负责方向</div>
+        <div class="action-cell">时间节点</div>
+      </div>
+      <div class="action-row">
+        <div class="action-cell"><span class="priority-pill pill-p0">P0</span></div>
+        <div class="action-cell">建立 GEO 内容优化体系，针对 AI 搜索进行内容改造</div>
+        <div class="action-cell">SEO / GEO</div>
+        <div class="action-cell"><span class="time-tag">下周内</span></div>
+      </div>
+      <div class="action-row">
+        <div class="action-cell"><span class="priority-pill pill-p0">P0</span></div>
+        <div class="action-cell">重构官网首页及核心落地页 H1/H2 标签</div>
+        <div class="action-cell">SEO 优化</div>
+        <div class="action-cell"><span class="time-tag">下周内</span></div>
+      </div>
+      <div class="action-row">
+        <div class="action-cell"><span class="priority-pill pill-p0">P0</span></div>
+        <div class="action-cell">发布关税/贸易战市场深度分析，抢占本周热点流量</div>
+        <div class="action-cell">内容运营</div>
+        <div class="action-cell"><span class="time-tag">下周内</span></div>
+      </div>
+      <div class="action-row">
+        <div class="action-cell"><span class="priority-pill pill-p1">P1</span></div>
+        <div class="action-cell">策划 YouTube 宏观话题系列视频（AI、金融科技、全球经济等）</div>
+        <div class="action-cell">内容运营</div>
+        <div class="action-cell"><span class="time-tag">本月内</span></div>
+      </div>
+      <div class="action-row">
+        <div class="action-cell"><span class="priority-pill pill-p1">P1</span></div>
+        <div class="action-cell">主动邀请满意用户在 Trustpilot 留评，提升评论数量与评分</div>
+        <div class="action-cell">用户运营</div>
+        <div class="action-cell"><span class="time-tag">持续进行</span></div>
+      </div>
+    </div>
+
+    <div class="conclusion-card">
+      <div class="conclusion-title">📌 战略结论</div>
+      <p>通过深度对比分析，IC Markets 与 ZERO Markets 的核心差距体现在内容深度、品牌营销和多渠道布局上。ZERO Markets 在巴西市场和极致客户服务上有突破口，但整体声量远落后于 IC Markets。</p>
+      <p>下一步应聚焦四大方向：<strong style="color:#6ea8fe">① 提升 YouTube 内容的宏观视野与制作水准</strong>，借鉴「IC Your Trade」系列；<strong style="color:#6ea8fe">② 全面优化 GEO</strong>，提升在 ChatGPT、Perplexity 等 AI 平台的经纪商推荐可见度；<strong style="color:#6ea8fe">③ 精细化关键词布局</strong>（H1/H2 标签与广告投放）；<strong style="color:#6ea8fe">④ 建立 IB 联盟网络</strong>，多渠道扩大品牌曝光。</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div>
+    <div class="footer-brand">IC Markets · 竞品分析报告</div>
+    <div style="font-size:0.72rem;font-weight:600;color:rgba(240,236,228,0.35);margin-top:0.3rem;">升级版 · 2026年4月</div>
+  </div>
+  <div class="footer-meta">
+    <div>调研日期：2026年4月16日</div>
+    <div>调研对象：IC Markets vs ZERO Markets</div>
+    <div>数据来源：SEMrush · SimilarWeb · 各平台公开数据</div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('.insight-grid, .video-grid, .compare-2col, .metric-grid').forEach(grid => {
+    [...grid.children].forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.06}s`;
+    });
+  });
+</script>
+</body>
+</html>
